@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Мій список фільмів</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+<body>
+    <div class="container">
+        <h1>Мій список фільмів</h1>
+        
+        <section class="controls-section">
+            <h2>Додати новий фільм</h2>
+            <form id="add-movie-form" onsubmit="return false;">
+                <div class="form-group">
+                    <input type="text" id="movie-title" placeholder="Назва фільму" required>
+                    <input type="text" id="movie-genre" placeholder="Жанр (напр., Драма, Комедія)" required>
+                    <input type="number" id="movie-rating" placeholder="Рейтинг (1-10)" min="1" max="10" required>
+                    <button type="submit" id="add-btn">Додати</button>
+                </div>
+            </form>
+        </section>
+
+        <section class="filter-section">
+            <div class="search-box">
+                <input type="text" id="search-input" placeholder="Пошук за назвою...">
+            </div>
+            <div class="select-boxes">
+                <select id="genre-filter">
+                    <option value="all">Усі жанри</option>
+                </select>
+                <select id="sort-select">
+                    <option value="default">Без сортування</option>
+                    <option value="title-asc">Назва (А-Я)</option>
+                    <option value="rating-desc">Найвищий рейтинг</option>
+                </select>
+            </div>
+        </section>
+
+        <div class="stats">
+            Всього фільмів у списку: <span id="movies-count">0</span>
+        </div>
+
+        <div id="empty-message" class="empty-message">Список фільмів порожній або нічого не знайдено.</div>
+
+        <main id="movies-container" class="movies-grid"></main>
+    </div>
+</body>
+</html>

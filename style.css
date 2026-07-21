@@ -1,0 +1,173 @@
+:root {
+    --primary: #6200ee;
+    --primary-hover: #3700b3;
+    --bg: #f5f5f7;
+    --card-bg: #ffffff;
+    --text: #333333;
+    --watched-bg: #e8f5e9;
+    --watched-border: #4caf50;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: var(--bg);
+    color: var(--text);
+    margin: 0;
+    padding: 20px;
+}
+
+.container {
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+h1 {
+    text-align: center;
+    color: var(--primary);
+}
+
+section {
+    background: var(--card-bg);
+    padding: 20px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.form-group {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+input, select, button {
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    font-size: 14px;
+}
+
+input[type="text"] {
+    flex: 2;
+    min-width: 150px;
+}
+
+input[type="number"] {
+    flex: 0.5;
+    min-width: 80px;
+}
+
+button {
+    background-color: var(--primary);
+    color: white;
+    border: none;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+button:hover {
+    background-color: var(--primary-hover);
+}
+
+.filter-section {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.search-box {
+    flex: 1;
+    min-width: 200px;
+}
+
+.search-box input {
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.select-boxes {
+    display: flex;
+    gap: 10px;
+}
+
+.stats {
+    font-weight: bold;
+    margin-bottom: 15px;
+    font-size: 16px;
+}
+
+.empty-message {
+    display: block;
+    text-align: center;
+    padding: 30px;
+    background: #eaeaea;
+    border-radius: 8px;
+    color: #666;
+    font-style: italic;
+}
+
+
+
+.hidden {
+    display: none !important;
+}
+
+
+
+.movies-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+}
+
+@media(max-width: 600px) {
+    .movies-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+.movie-card {
+    background: var(--card-bg);
+    padding: 15px;
+    border-radius: 8px;
+    border-left: 5px solid var(--primary);
+    box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    transition: all 0.3s ease;
+}
+
+
+
+.movie-card.watched {
+    background-color: var(--watched-bg);
+    border-left-color: var(--watched-border);
+    opacity: 0.8;
+}
+
+.movie-card h3 {
+    margin: 0 0 10px 0;
+}
+
+.movie-meta {
+    font-size: 13px;
+    color: #666;
+    margin-bottom: 15px;
+}
+
+.card-actions {
+    display: flex;
+    gap: 10px;
+}
+
+.btn-watch {
+    background-color: #4caf50;
+}
+.btn-watch:hover { background-color: #388e3c; }
+
+.btn-delete {
+    background-color: #f44336;
+}
+.btn-delete:hover { background-color: #d32f2f; }
